@@ -9,18 +9,10 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#map-title">Skip to the map</a>
     <main>
-      <header class="masthead">
-        <p class="eyebrow">Audio-guided geography practice</p>
-        <h1>World Map Learner</h1>
-        <p class="intro">Hear a country. Find it on the map. Learn through sound.</p>
-      </header>
-
-      <section class="quiz-panel" aria-labelledby="target-label">
+      <section class="quiz-panel" aria-label="Country quiz">
         <div class="target-copy">
-          <p class="label" id="target-label">Find this place</p>
-          <output id="target" aria-live="polite">Loading map…</output>
+          <output id="target" aria-live="polite">Loading map...</output>
           <p id="hint" class="hint">The country name will be read aloud when the map is ready.</p>
         </div>
         <div class="action-row" aria-label="Quiz controls">
@@ -31,42 +23,18 @@
       </section>
 
       <section class="status" aria-label="Quiz progress">
-        <span id="progress">0 learned</span><span aria-hidden="true">•</span><span id="remaining">Preparing map</span>
+        <span id="progress">0 learned</span><span aria-hidden="true">/</span><span id="remaining">Preparing map</span>
       </section>
 
-      <section class="map-shell" aria-labelledby="map-title">
-        <div class="map-heading">
-          <div>
-            <p class="label">Interactive map</p>
-            <h2 id="map-title" tabindex="-1">Select the country’s location</h2>
-          </div>
-          <p class="map-key"><span class="key-learned"></span> Learned country</p>
-        </div>
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears. You can also use the accessible country list below.</p>
-        <div id="map-loading" class="map-loading" role="status">Drawing the world map…</div>
+      <section class="map-shell" aria-label="Interactive world map">
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
+        <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
-      </section>
-
-      <details class="accessible-list">
-        <summary>Accessible country picker</summary>
-        <p>This text list is a keyboard alternative to selecting a map region. It gives the same correct or try-again feedback as the map, without revealing the answer.</p>
-        <div id="country-buttons" class="country-buttons" aria-label="Country picker"></div>
-      </details>
-
-      <section class="how-to" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <ol>
-          <li>The current country is announced aloud.</li>
-          <li>Select its place on the world map.</li>
-          <li>A clear chime confirms a correct answer. A low sound means try again.</li>
-          <li>Use “Give up” to reveal the answer, then continue.</li>
-        </ol>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <footer>Map data: Natural Earth via world-atlas. Audio is generated locally in your browser.</footer>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="vendor/d3.min.js"></script>
+    <script src="vendor/topojson-client.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
