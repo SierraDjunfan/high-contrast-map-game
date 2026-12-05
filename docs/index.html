@@ -6,12 +6,13 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="styles.css?v=20" />
     <style>
       .navigation-control { margin-bottom:1rem; padding:.8rem; border:1px solid #777; }
       .navigation-control label { display:grid; gap:.4rem; font-size:.88rem; font-weight:700; }
       .navigation-control label > span { display:flex; align-items:center; gap:.5rem; }
       .navigation-control input[type="range"] { min-width:0; flex:1; accent-color:var(--accent); }
+      .navigation-control select { min-height:2.25rem; padding:.35rem .5rem; border:1px solid #aaa; background:#000; color:var(--ink); font:inherit; }
       .navigation-control output { min-width:3.5rem; color:var(--muted); font-variant-numeric:tabular-nums; }
       .country-fill { fill:var(--unrevealed-fill); stroke:none; }
       .country-inland-border,.country-coast-border { fill:none; pointer-events:none; }
@@ -49,6 +50,10 @@
               </div>
               <div class="navigation-control">
                 <label>Edge-pan speed <span><input id="edge-pan-speed" type="range" min="0" max="100" step="5" value="30" data-unit="%" data-edge-pan-control /><output data-output-for="edge-pan-speed">30%</output></span></label>
+              </div>
+              <div class="navigation-control">
+                <label>Voice volume <span><input id="voice-volume" type="range" min="0" max="100" step="5" value="100" data-unit="%" data-voice-control /><output data-output-for="voice-volume">100%</output></span></label>
+                <label>Voice <select id="voice-preference" data-voice-control><option value="female">Female</option><option value="male">Male</option></select></label>
               </div>
               <div class="appearance-groups">
                 <fieldset>
@@ -95,7 +100,7 @@
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=19"></script>
-    <script src="app.js?v=19"></script>
+    <script src="map-data.js?v=20"></script>
+    <script src="app.js?v=20"></script>
   </body>
 </html>
