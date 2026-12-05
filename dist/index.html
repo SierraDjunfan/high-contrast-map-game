@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
     <style>
       .navigation-control { margin-bottom:1rem; padding:.8rem; border:1px solid #777; }
       .navigation-control label { display:grid; gap:.4rem; font-size:.88rem; font-weight:700; }
@@ -89,13 +89,13 @@
       </section>
 
       <section class="map-shell" aria-label="Interactive world map">
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. When zoomed in, move the mouse to an edge of the map to pan automatically. If you give up, the correct country flashes black and white; click it to continue.</p>
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. When zoomed in, move the mouse to an edge of the map, or above its top edge, to pan automatically. If you give up, the correct country flashes black and white; click it to continue.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=17"></script>
-    <script src="app.js?v=17"></script>
+    <script src="map-data.js?v=18"></script>
+    <script src="app.js?v=18"></script>
   </body>
 </html>
