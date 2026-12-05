@@ -4,7 +4,7 @@ A no-build static web app for accessible country-location practice. It uses brow
 
 ## Run locally
 
-Open `dist/index.html` through a static web server (for example, `npx serve dist`). The app retrieves public map geometry at runtime from jsDelivr, so it needs an internet connection.
+Open `dist/index.html` through a static web server (for example, `npx serve dist`). All map geometry is bundled with the app, so it works without runtime data requests.
 
 ## Deploy
 

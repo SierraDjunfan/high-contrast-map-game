@@ -6,14 +6,17 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body>
     <main>
       <section class="quiz-panel" aria-label="Country quiz">
         <div class="target-copy">
           <output id="target" aria-live="polite">Loading map...</output>
-          <p id="hint" class="hint">The country name will be read aloud when the map is ready.</p>
+          <section class="status" aria-label="Quiz progress">
+            <span id="progress">0 learned</span><span aria-hidden="true">/</span><span id="remaining">Preparing map</span>
+          </section>
+          <p id="hint" class="hint"></p>
         </div>
         <div class="action-row" aria-label="Quiz controls">
           <button id="repeat" class="button secondary" type="button">Hear again</button>
@@ -22,18 +25,14 @@
         </div>
       </section>
 
-      <section class="status" aria-label="Quiz progress">
-        <span id="progress">0 learned</span><span aria-hidden="true">/</span><span id="remaining">Preparing map</span>
-      </section>
-
       <section class="map-shell" aria-label="Interactive world map">
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=6"></script>
-    <script src="app.js?v=8"></script>
+    <script src="map-data.js?v=9"></script>
+    <script src="app.js?v=9"></script>
   </body>
 </html>
