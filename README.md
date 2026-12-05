@@ -8,4 +8,6 @@ Open `dist/index.html` through a static web server (for example, `npx serve dist
 
 ## Deploy
 
-For GitHub Pages, publish the `dist/` directory (or configure a Pages workflow that uploads it). For Heroku, use any static-site buildpack and set the published directory to `dist`.
+For GitHub Pages, this repository includes a deployment workflow. Push it to a GitHub repository, then open **Settings → Pages** and select **GitHub Actions** as the source. Every push to `main` will publish `dist/`.
+
+For Heroku, use any static-site buildpack and set the published directory to `dist`.
