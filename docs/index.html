@@ -6,18 +6,23 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=16" />
+    <link rel="stylesheet" href="styles.css?v=17" />
     <style>
+      .navigation-control { margin-bottom:1rem; padding:.8rem; border:1px solid #777; }
+      .navigation-control label { display:grid; gap:.4rem; font-size:.88rem; font-weight:700; }
+      .navigation-control label > span { display:flex; align-items:center; gap:.5rem; }
+      .navigation-control input[type="range"] { min-width:0; flex:1; accent-color:var(--accent); }
+      .navigation-control output { min-width:3.5rem; color:var(--muted); font-variant-numeric:tabular-nums; }
       .country-fill { fill:var(--unrevealed-fill); stroke:none; }
       .country-inland-border,.country-coast-border { fill:none; pointer-events:none; }
-      .country-inland-border { stroke:var(--unrevealed-inland-colour); stroke-width:calc(var(--unrevealed-inland-width) * var(--unrevealed-inland-zoom-stroke, 1)); }
-      .country-coast-border { stroke:var(--unrevealed-coast-colour); stroke-width:calc(var(--unrevealed-coast-width) * var(--unrevealed-coast-zoom-stroke, 1)); }
+      .country-inland-border { stroke:var(--unrevealed-inland-colour); stroke-width:var(--unrevealed-inland-rendered-width, var(--unrevealed-inland-width)); }
+      .country-coast-border { stroke:var(--unrevealed-coast-colour); stroke-width:var(--unrevealed-coast-rendered-width, var(--unrevealed-coast-width)); }
       .country-region:hover:not(.learned):not(.revealed) .country-fill,.country-region:focus:not(.learned):not(.revealed) .country-fill { fill:var(--hover-fill); }
-      .country-region:hover:not(.learned):not(.revealed) .country-inland-border,.country-region:focus:not(.learned):not(.revealed) .country-inland-border { stroke:var(--hover-inland-colour); stroke-width:calc(var(--hover-inland-width) * var(--hover-inland-zoom-stroke, 1)); }
-      .country-region:hover:not(.learned):not(.revealed) .country-coast-border,.country-region:focus:not(.learned):not(.revealed) .country-coast-border { stroke:var(--hover-coast-colour); stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-inland-border,.country-region:focus:not(.learned):not(.revealed) .country-inland-border { stroke:var(--hover-inland-colour); stroke-width:var(--hover-inland-rendered-width, var(--hover-inland-width)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-coast-border,.country-region:focus:not(.learned):not(.revealed) .country-coast-border { stroke:var(--hover-coast-colour); stroke-width:var(--hover-coast-rendered-width, var(--hover-coast-width)); }
       .country-region.learned .country-fill,.country-region.revealed .country-fill { fill:var(--revealed-fill); }
-      .country-region.learned .country-inland-border,.country-region.revealed .country-inland-border { stroke:var(--revealed-inland-colour); stroke-width:calc(var(--revealed-inland-width) * var(--revealed-inland-zoom-stroke, 1)); }
-      .country-region.learned .country-coast-border,.country-region.revealed .country-coast-border { stroke:var(--revealed-coast-colour); stroke-width:calc(var(--revealed-coast-width) * var(--revealed-coast-zoom-stroke, 1)); }
+      .country-region.learned .country-inland-border,.country-region.revealed .country-inland-border { stroke:var(--revealed-inland-colour); stroke-width:var(--revealed-inland-rendered-width, var(--revealed-inland-width)); }
+      .country-region.learned .country-coast-border,.country-region.revealed .country-coast-border { stroke:var(--revealed-coast-colour); stroke-width:var(--revealed-coast-rendered-width, var(--revealed-coast-width)); }
       .country-region.revealed .country-fill { animation:reveal-flash 650ms step-end infinite; }
     </style>
   </head>
@@ -41,6 +46,9 @@
               <div class="water-control">
                 <label for="water-colour">Water colour</label>
                 <input id="water-colour" type="color" value="#2748a8" data-css-var="--water" />
+              </div>
+              <div class="navigation-control">
+                <label>Edge-pan speed <span><input id="edge-pan-speed" type="range" min="0" max="100" step="5" value="30" data-unit="%" data-edge-pan-control /><output data-output-for="edge-pan-speed">30%</output></span></label>
               </div>
               <div class="appearance-groups">
                 <fieldset>
@@ -81,13 +89,13 @@
       </section>
 
       <section class="map-shell" aria-label="Interactive world map">
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. If you give up, the correct country flashes black and white; click it to continue.</p>
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. When zoomed in, move the mouse to an edge of the map to pan automatically. If you give up, the correct country flashes black and white; click it to continue.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=16"></script>
-    <script src="app.js?v=16"></script>
+    <script src="map-data.js?v=17"></script>
+    <script src="app.js?v=17"></script>
   </body>
 </html>
