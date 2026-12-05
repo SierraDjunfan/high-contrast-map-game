@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <main>
@@ -27,13 +27,13 @@
       </section>
 
       <section class="map-shell" aria-label="Interactive world map">
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=4"></script>
-    <script src="app.js?v=4"></script>
+    <script src="map-data.js?v=6"></script>
+    <script src="app.js?v=8"></script>
   </body>
 </html>
