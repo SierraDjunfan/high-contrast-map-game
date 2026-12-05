@@ -6,7 +6,16 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
+    <style>
+      .country-water-edge { stroke-width:calc(var(--unrevealed-coast-width) * var(--unrevealed-coast-zoom-stroke, 1)); }
+      .country-white-outline { stroke-width:calc(var(--unrevealed-inland-width) * var(--unrevealed-inland-zoom-stroke, 1)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-white-outline,.country-region:focus:not(.learned):not(.revealed) .country-white-outline { stroke-width:calc(var(--hover-inland-width) * var(--hover-inland-zoom-stroke, 1)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-water-edge,.country-region:focus:not(.learned):not(.revealed) .country-water-edge { stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
+      .country-region:hover .country-hover-coast,.country-region:focus .country-hover-coast { stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
+      .country-region.learned .country-white-outline,.country-region.revealed .country-white-outline { stroke-width:calc(var(--revealed-inland-width) * var(--revealed-inland-zoom-stroke, 1)); }
+      .country-region.learned .country-water-edge,.country-region.revealed .country-water-edge { stroke-width:calc(var(--revealed-coast-width) * var(--revealed-coast-zoom-stroke, 1)); }
+    </style>
   </head>
   <body>
     <main>
@@ -36,7 +45,9 @@
                   <label>Non-coastal border <input id="unrevealed-inland-colour" type="color" value="#ffffff" data-css-var="--unrevealed-inland-colour" /></label>
                   <label>Coastal border <input id="unrevealed-coast-colour" type="color" value="#000000" data-css-var="--unrevealed-coast-colour" /></label>
                   <label>Non-coastal thickness <span><input id="unrevealed-inland-width" type="range" min="1" max="12" step="0.5" value="2.5" data-css-var="--unrevealed-inland-width" data-unit="px" /><output data-output-for="unrevealed-inland-width">2.5px</output></span></label>
+                  <label>Non-coastal zoom increase <span><input id="unrevealed-inland-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="unrevealed-inland-zoom">8%</output></span></label>
                   <label>Coastal thickness <span><input id="unrevealed-coast-width" type="range" min="1" max="20" step="0.5" value="6" data-css-var="--unrevealed-coast-width" data-unit="px" /><output data-output-for="unrevealed-coast-width">6px</output></span></label>
+                  <label>Coastal zoom increase <span><input id="unrevealed-coast-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="unrevealed-coast-zoom">8%</output></span></label>
                 </fieldset>
                 <fieldset>
                   <legend>Revealed / learned</legend>
@@ -44,7 +55,9 @@
                   <label>Non-coastal border <input id="revealed-inland-colour" type="color" value="#ffffff" data-css-var="--revealed-inland-colour" /></label>
                   <label>Coastal border <input id="revealed-coast-colour" type="color" value="#000000" data-css-var="--revealed-coast-colour" /></label>
                   <label>Non-coastal thickness <span><input id="revealed-inland-width" type="range" min="1" max="20" step="0.5" value="7" data-css-var="--revealed-inland-width" data-unit="px" /><output data-output-for="revealed-inland-width">7px</output></span></label>
+                  <label>Non-coastal zoom increase <span><input id="revealed-inland-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="revealed-inland-zoom">8%</output></span></label>
                   <label>Coastal thickness <span><input id="revealed-coast-width" type="range" min="1" max="20" step="0.5" value="6" data-css-var="--revealed-coast-width" data-unit="px" /><output data-output-for="revealed-coast-width">6px</output></span></label>
+                  <label>Coastal zoom increase <span><input id="revealed-coast-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="revealed-coast-zoom">8%</output></span></label>
                 </fieldset>
                 <fieldset>
                   <legend>Hovered</legend>
@@ -52,7 +65,9 @@
                   <label>Non-coastal border <input id="hover-inland-colour" type="color" value="#ffffff" data-css-var="--hover-inland-colour" /></label>
                   <label>Coastal border <input id="hover-coast-colour" type="color" value="#000000" data-css-var="--hover-coast-colour" /></label>
                   <label>Non-coastal thickness <span><input id="hover-inland-width" type="range" min="1" max="20" step="0.5" value="2.5" data-css-var="--hover-inland-width" data-unit="px" /><output data-output-for="hover-inland-width">2.5px</output></span></label>
+                  <label>Non-coastal zoom increase <span><input id="hover-inland-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="hover-inland-zoom">8%</output></span></label>
                   <label>Coastal thickness <span><input id="hover-coast-width" type="range" min="1" max="30" step="0.5" value="12" data-css-var="--hover-coast-width" data-unit="px" /><output data-output-for="hover-coast-width">12px</output></span></label>
+                  <label>Coastal zoom increase <span><input id="hover-coast-zoom" type="range" min="0" max="30" step="1" value="8" data-unit="%" data-zoom-control /><output data-output-for="hover-coast-zoom">8%</output></span></label>
                 </fieldset>
               </div>
               <button id="appearance-reset" class="appearance-reset" type="button">Reset default appearance</button>
@@ -68,7 +83,7 @@
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=14"></script>
-    <script src="app.js?v=14"></script>
+    <script src="map-data.js?v=15"></script>
+    <script src="app.js?v=15"></script>
   </body>
 </html>
