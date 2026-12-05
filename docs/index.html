@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
   </head>
   <body>
     <main>
@@ -22,17 +22,53 @@
           <button id="repeat" class="button secondary" type="button">Hear again</button>
           <button id="give-up" class="button danger" type="button">Give up</button>
           <button id="next" class="button primary" type="button" hidden>Next country</button>
+          <details class="appearance-panel">
+            <summary>Appearance</summary>
+            <form id="appearance-form" class="appearance-form">
+              <div class="water-control">
+                <label for="water-colour">Water colour</label>
+                <input id="water-colour" type="color" value="#2748a8" data-css-var="--water" />
+              </div>
+              <div class="appearance-groups">
+                <fieldset>
+                  <legend>Unrevealed</legend>
+                  <label>Fill colour <input id="unrevealed-fill" type="color" value="#000000" data-css-var="--unrevealed-fill" /></label>
+                  <label>Non-coastal border <input id="unrevealed-inland-colour" type="color" value="#ffffff" data-css-var="--unrevealed-inland-colour" /></label>
+                  <label>Coastal border <input id="unrevealed-coast-colour" type="color" value="#000000" data-css-var="--unrevealed-coast-colour" /></label>
+                  <label>Non-coastal thickness <span><input id="unrevealed-inland-width" type="range" min="1" max="12" step="0.5" value="2.5" data-css-var="--unrevealed-inland-width" data-unit="px" /><output data-output-for="unrevealed-inland-width">2.5px</output></span></label>
+                  <label>Coastal thickness <span><input id="unrevealed-coast-width" type="range" min="1" max="20" step="0.5" value="6" data-css-var="--unrevealed-coast-width" data-unit="px" /><output data-output-for="unrevealed-coast-width">6px</output></span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Revealed / learned</legend>
+                  <label>Fill colour <input id="revealed-fill" type="color" value="#000000" data-css-var="--revealed-fill" /></label>
+                  <label>Non-coastal border <input id="revealed-inland-colour" type="color" value="#ffffff" data-css-var="--revealed-inland-colour" /></label>
+                  <label>Coastal border <input id="revealed-coast-colour" type="color" value="#000000" data-css-var="--revealed-coast-colour" /></label>
+                  <label>Non-coastal thickness <span><input id="revealed-inland-width" type="range" min="1" max="20" step="0.5" value="7" data-css-var="--revealed-inland-width" data-unit="px" /><output data-output-for="revealed-inland-width">7px</output></span></label>
+                  <label>Coastal thickness <span><input id="revealed-coast-width" type="range" min="1" max="20" step="0.5" value="6" data-css-var="--revealed-coast-width" data-unit="px" /><output data-output-for="revealed-coast-width">6px</output></span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Hovered</legend>
+                  <label>Fill colour <input id="hover-fill" type="color" value="#929292" data-css-var="--hover-fill" /></label>
+                  <label>Non-coastal border <input id="hover-inland-colour" type="color" value="#ffffff" data-css-var="--hover-inland-colour" /></label>
+                  <label>Coastal border <input id="hover-coast-colour" type="color" value="#000000" data-css-var="--hover-coast-colour" /></label>
+                  <label>Non-coastal thickness <span><input id="hover-inland-width" type="range" min="1" max="20" step="0.5" value="2.5" data-css-var="--hover-inland-width" data-unit="px" /><output data-output-for="hover-inland-width">2.5px</output></span></label>
+                  <label>Coastal thickness <span><input id="hover-coast-width" type="range" min="1" max="30" step="0.5" value="12" data-css-var="--hover-coast-width" data-unit="px" /><output data-output-for="hover-coast-width">12px</output></span></label>
+                </fieldset>
+              </div>
+              <button id="appearance-reset" class="appearance-reset" type="button">Reset default appearance</button>
+            </form>
+          </details>
         </div>
       </section>
 
       <section class="map-shell" aria-label="Interactive world map">
-        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. If you give up, the correct country flashes black and white; click it to continue.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=13"></script>
-    <script src="app.js?v=13"></script>
+    <script src="map-data.js?v=14"></script>
+    <script src="app.js?v=14"></script>
   </body>
 </html>
