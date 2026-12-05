@@ -6,15 +6,19 @@
     <meta name="theme-color" content="#050505" />
     <title>World Map Learner</title>
     <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <style>
-      .country-water-edge { stroke-width:calc(var(--unrevealed-coast-width) * var(--unrevealed-coast-zoom-stroke, 1)); }
-      .country-white-outline { stroke-width:calc(var(--unrevealed-inland-width) * var(--unrevealed-inland-zoom-stroke, 1)); }
-      .country-region:hover:not(.learned):not(.revealed) .country-white-outline,.country-region:focus:not(.learned):not(.revealed) .country-white-outline { stroke-width:calc(var(--hover-inland-width) * var(--hover-inland-zoom-stroke, 1)); }
-      .country-region:hover:not(.learned):not(.revealed) .country-water-edge,.country-region:focus:not(.learned):not(.revealed) .country-water-edge { stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
-      .country-region:hover .country-hover-coast,.country-region:focus .country-hover-coast { stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
-      .country-region.learned .country-white-outline,.country-region.revealed .country-white-outline { stroke-width:calc(var(--revealed-inland-width) * var(--revealed-inland-zoom-stroke, 1)); }
-      .country-region.learned .country-water-edge,.country-region.revealed .country-water-edge { stroke-width:calc(var(--revealed-coast-width) * var(--revealed-coast-zoom-stroke, 1)); }
+      .country-fill { fill:var(--unrevealed-fill); stroke:none; }
+      .country-inland-border,.country-coast-border { fill:none; pointer-events:none; }
+      .country-inland-border { stroke:var(--unrevealed-inland-colour); stroke-width:calc(var(--unrevealed-inland-width) * var(--unrevealed-inland-zoom-stroke, 1)); }
+      .country-coast-border { stroke:var(--unrevealed-coast-colour); stroke-width:calc(var(--unrevealed-coast-width) * var(--unrevealed-coast-zoom-stroke, 1)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-fill,.country-region:focus:not(.learned):not(.revealed) .country-fill { fill:var(--hover-fill); }
+      .country-region:hover:not(.learned):not(.revealed) .country-inland-border,.country-region:focus:not(.learned):not(.revealed) .country-inland-border { stroke:var(--hover-inland-colour); stroke-width:calc(var(--hover-inland-width) * var(--hover-inland-zoom-stroke, 1)); }
+      .country-region:hover:not(.learned):not(.revealed) .country-coast-border,.country-region:focus:not(.learned):not(.revealed) .country-coast-border { stroke:var(--hover-coast-colour); stroke-width:calc(var(--hover-coast-width) * var(--hover-coast-zoom-stroke, 1)); }
+      .country-region.learned .country-fill,.country-region.revealed .country-fill { fill:var(--revealed-fill); }
+      .country-region.learned .country-inland-border,.country-region.revealed .country-inland-border { stroke:var(--revealed-inland-colour); stroke-width:calc(var(--revealed-inland-width) * var(--revealed-inland-zoom-stroke, 1)); }
+      .country-region.learned .country-coast-border,.country-region.revealed .country-coast-border { stroke:var(--revealed-coast-colour); stroke-width:calc(var(--revealed-coast-width) * var(--revealed-coast-zoom-stroke, 1)); }
+      .country-region.revealed .country-fill { animation:reveal-flash 650ms step-end infinite; }
     </style>
   </head>
   <body>
@@ -83,7 +87,7 @@
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=15"></script>
-    <script src="app.js?v=15"></script>
+    <script src="map-data.js?v=16"></script>
+    <script src="app.js?v=16"></script>
   </body>
 </html>
