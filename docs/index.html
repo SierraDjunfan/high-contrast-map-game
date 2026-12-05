@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <title>World Map Learner</title>
+    <meta name="description" content="An accessible, audio-guided world country map quiz." />
+    <link rel="stylesheet" href="styles.css?v=13" />
+  </head>
+  <body>
+    <main>
+      <section class="quiz-panel" aria-label="Country quiz">
+        <div class="target-copy">
+          <output id="target" aria-live="polite">Loading map...</output>
+          <section class="status" aria-label="Quiz progress">
+            <span id="progress">0 learned</span><span aria-hidden="true">/</span><span id="remaining">Preparing map</span>
+          </section>
+          <p id="hint" class="hint"></p>
+        </div>
+        <div class="action-row" aria-label="Quiz controls">
+          <button id="repeat" class="button secondary" type="button">Hear again</button>
+          <button id="give-up" class="button danger" type="button">Give up</button>
+          <button id="next" class="button primary" type="button" hidden>Next country</button>
+        </div>
+      </section>
+
+      <section class="map-shell" aria-label="Interactive world map">
+        <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. Correct countries stay dark grey. If you give up, the answer flashes on the map and the Next country button appears.</p>
+        <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
+        <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
+      </section>
+      <p id="announcer" class="sr-only" aria-live="assertive"></p>
+    </main>
+    <script src="map-data.js?v=13"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

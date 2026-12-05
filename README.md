@@ -8,6 +8,8 @@ Open `dist/index.html` through a static web server (for example, `npx serve dist
 
 ## Deploy
 
-For GitHub Pages, this repository includes a deployment workflow. Push it to a GitHub repository, then open **Settings → Pages** and select **GitHub Actions** as the source. Every push to `main` will publish `dist/`.
+For GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose **main** and **/docs**. The `docs/` directory contains the ready-to-publish static copy of `dist/` for branch-based Pages hosting.
+
+When updating the app, copy the current contents of `dist/` into `docs/` before pushing so GitHub Pages receives the same version.
 
 For Heroku, use any static-site buildpack and set the published directory to `dist`.
