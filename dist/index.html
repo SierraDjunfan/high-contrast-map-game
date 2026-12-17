@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <title>Map Library</title>
     <meta name="description" content="Accessible, audio-guided map learning games." />
-    <link rel="stylesheet" href="styles.css?v=21" />
+    <link rel="stylesheet" href="styles.css?v=22" />
     <style>
       .navigation-control { margin-bottom:1rem; padding:.8rem; border:1px solid #777; }
       .navigation-control label { display:grid; gap:.4rem; font-size:.88rem; font-weight:700; }
@@ -45,6 +45,13 @@
         <nav class="map-library" aria-label="Available maps">
           <a class="map-card" href="?map=world"><strong>World countries</strong><span>176 countries</span></a>
           <a class="map-card" href="?map=states"><strong>United States states</strong><span>50 states</span></a>
+          <a class="map-card" href="?map=africa"><strong>Africa</strong><span>Countries and territories</span></a>
+          <a class="map-card" href="?map=antarctica"><strong>Antarctica</strong><span>Polar regions</span></a>
+          <a class="map-card" href="?map=asia"><strong>Asia</strong><span>Countries and territories</span></a>
+          <a class="map-card" href="?map=europe"><strong>Europe</strong><span>Countries and territories</span></a>
+          <a class="map-card" href="?map=north_america"><strong>North America</strong><span>Countries and territories</span></a>
+          <a class="map-card" href="?map=oceania"><strong>Oceania</strong><span>Countries and territories</span></a>
+          <a class="map-card" href="?map=south_america"><strong>South America</strong><span>Countries and territories</span></a>
         </nav>
       </section>
     </main>
@@ -121,9 +128,9 @@
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="vendor/d3.min.js?v=21"></script>
-    <script src="vendor/topojson-client.min.js?v=21"></script>
-    <script src="map-data.js?v=21"></script>
-    <script src="library-app.js?v=21"></script>
+    <script src="vendor/d3.min.js?v=22"></script>
+    <script src="vendor/topojson-client.min.js?v=22"></script>
+    <script src="map-data.js?v=22"></script>
+    <script src="library-app.js?v=22"></script>
   </body>
 </html>

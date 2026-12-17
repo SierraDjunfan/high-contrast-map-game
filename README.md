@@ -1,6 +1,6 @@
 # Accessible Map Library
 
-A no-build static web app for accessible place-location practice. It includes world countries and U.S. states, with browser speech synthesis, generated audio feedback, and high-contrast SVG maps.
+A no-build static web app for accessible place-location practice. It includes world countries, U.S. states, and continent-focused maps for Africa, Antarctica, Asia, Europe, North America, Oceania, and South America. It uses browser speech synthesis, generated audio feedback, and high-contrast SVG maps.
 
 ## Run locally
 

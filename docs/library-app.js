@@ -2,7 +2,14 @@
 const mapId = new URLSearchParams(location.search).get('map');
 const maps = {
   world: { title: 'World Map Learner', loading: 'Drawing the world map...', finished: 'You finished the world!', name: 'world map' },
-  states: { title: 'United States States Learner', loading: 'Drawing the United States map...', finished: 'You finished the United States!', name: 'United States map' }
+  states: { title: 'United States States Learner', loading: 'Drawing the United States map...', finished: 'You finished the United States!', name: 'United States map' },
+  africa: { title: 'Africa Map Learner', loading: 'Drawing the Africa map...', finished: 'You finished Africa!', name: 'Africa map', continent: 'Africa' },
+  antarctica: { title: 'Antarctica Map Learner', loading: 'Drawing the Antarctica map...', finished: 'You finished Antarctica!', name: 'Antarctica map', continent: 'Antarctic' },
+  asia: { title: 'Asia Map Learner', loading: 'Drawing the Asia map...', finished: 'You finished Asia!', name: 'Asia map', continent: 'Asia' },
+  europe: { title: 'Europe Map Learner', loading: 'Drawing the Europe map...', finished: 'You finished Europe!', name: 'Europe map', continent: 'Europe' },
+  north_america: { title: 'North America Map Learner', loading: 'Drawing the North America map...', finished: 'You finished North America!', name: 'North America map', continent: 'North America' },
+  oceania: { title: 'Oceania Map Learner', loading: 'Drawing the Oceania map...', finished: 'You finished Oceania!', name: 'Oceania map', continent: 'Oceania' },
+  south_america: { title: 'South America Map Learner', loading: 'Drawing the South America map...', finished: 'You finished South America!', name: 'South America map', continent: 'South America' }
 };
 const selectedMap = maps[mapId], libraryView = document.querySelector('#library-view'), gameView = document.querySelector('#game-view');
 if (selectedMap) { libraryView.hidden = true; gameView.hidden = false; document.title = selectedMap.title; startGame(); } else { libraryView.hidden = false; gameView.hidden = true; }
@@ -13,6 +20,8 @@ function startGame() {
   const appearanceStorageKey = 'map-library-appearance-v1';
   let countries = [], order = [], current = null, learned = new Set(), answered = false, audioContext, viewBox = { x: 0, y: 0, width: 1000, height: 540, zoom: 1 }, dragStart = null, suppressClickUntil = 0, edgePointer = null, edgePanFrame = null, edgePanTime = 0, edgePanPausedUntil = 0;
   const stateNames = {'01':'Alabama','02':'Alaska','04':'Arizona','05':'Arkansas','06':'California','08':'Colorado','09':'Connecticut','10':'Delaware','12':'Florida','13':'Georgia','15':'Hawaii','16':'Idaho','17':'Illinois','18':'Indiana','19':'Iowa','20':'Kansas','21':'Kentucky','22':'Louisiana','23':'Maine','24':'Maryland','25':'Massachusetts','26':'Michigan','27':'Minnesota','28':'Mississippi','29':'Missouri','30':'Montana','31':'Nebraska','32':'Nevada','33':'New Hampshire','34':'New Jersey','35':'New Mexico','36':'New York','37':'North Carolina','38':'North Dakota','39':'Ohio','40':'Oklahoma','41':'Oregon','42':'Pennsylvania','44':'Rhode Island','45':'South Carolina','46':'South Dakota','47':'Tennessee','48':'Texas','49':'Utah','50':'Vermont','51':'Virginia','53':'Washington','54':'West Virginia','55':'Wisconsin','56':'Wyoming'};
+  const m49 = id => String(id).padStart(3, '0');
+  const isInContinent = (country, continent) => !!country && (continent === 'North America' ? country.region === 'Americas' && country.subregion !== 'South America' : continent === 'South America' ? country.region === 'Americas' && country.subregion === 'South America' : country.region === continent);
 
   function announce(message) { announcer.textContent = ''; requestAnimationFrame(() => announcer.textContent = message); }
   function preferredVoice() { const voices = speechSynthesis.getVoices(), english = voices.filter(voice => voice.lang.toLowerCase().startsWith('en')), candidates = english.length ? english : voices, pattern = voicePreferenceInput.value === 'male' ? /male|david|mark|james|daniel|george|guy|liam|brian|russell|alex|fred|tom|aaron|arthur|ryan|joey|justin|matthew/i : /female|zira|susan|hazel|samantha|victoria|ava|allison|serena|kate|linda|fiona|moira|tessa|veena|joanna|ivy|kimberly|salli|kendra|emma|amy|sophie|olivia|aria|jenny|sonia|heera|maria/i; return candidates.find(voice => pattern.test(voice.name)) || candidates[0]; }
@@ -33,7 +42,24 @@ function startGame() {
     const drawArc = reference => { if (!cachedArcs.has(reference)) cachedArcs.set(reference, path(topojson.feature(topology, { type: 'LineString', arcs: [reference] })) || ''); return cachedArcs.get(reference); };
     return object.geometries.flatMap(geometry => { const id = String(geometry.id).padStart(2, '0'), feature = byId.get(id); if (!feature) return []; const arcs = arcReferences(geometry.arcs); return [{ id: `state:${id}`, name: stateNames[id], path: path(feature), inlandPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) > 1).map(drawArc).join(''), coastPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) === 1).map(drawArc).join('') }]; });
   }
-  async function loadRegions() { if (mapId === 'world') return Array.isArray(window.MAP_REGIONS) ? window.MAP_REGIONS : []; const response = await fetch('vendor/states-10m.json'); if (!response.ok) throw new Error('Unable to load United States map.'); return stateRegions(await response.json()); }
+  function continentRegions(topology, metadata, continent) {
+    const object = topology.objects.countries, metadataById = new Map(metadata.filter(country => country.ccn3).map(country => [country.ccn3, country]));
+    const selected = object.geometries.filter(geometry => isInContinent(metadataById.get(m49(geometry.id)), continent));
+    const counts = new Map();
+    selected.forEach(geometry => arcReferences(geometry.arcs).forEach(reference => { const arc = reference < 0 ? ~reference : reference; counts.set(arc, (counts.get(arc) || 0) + 1); }));
+    const allFeatures = topojson.feature(topology, object).features, featureById = new Map(allFeatures.map(feature => [m49(feature.id), feature]));
+    const features = selected.map(geometry => featureById.get(m49(geometry.id))).filter(Boolean);
+    const projection = d3.geoNaturalEarth1().fitExtent([[28,28],[972,512]], { type: 'FeatureCollection', features }), path = d3.geoPath(projection), cachedArcs = new Map();
+    const drawArc = reference => { if (!cachedArcs.has(reference)) cachedArcs.set(reference, path(topojson.feature(topology, { type: 'LineString', arcs: [reference] })) || ''); return cachedArcs.get(reference); };
+    return selected.flatMap(geometry => { const id = m49(geometry.id), feature = featureById.get(id), country = metadataById.get(id); if (!feature || !country) return []; const arcs = arcReferences(geometry.arcs); return [{ id: `continent:${continent}:${id}`, name: country.name.common, path: path(feature), inlandPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) > 1).map(drawArc).join(''), coastPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) === 1).map(drawArc).join('') }]; });
+  }
+  async function loadRegions() {
+    if (mapId === 'world') return Array.isArray(window.MAP_REGIONS) ? window.MAP_REGIONS : [];
+    if (mapId === 'states') { const response = await fetch('vendor/states-10m.json'); if (!response.ok) throw new Error('Unable to load United States map.'); return stateRegions(await response.json()); }
+    const [topologyResponse, metadataResponse] = await Promise.all([fetch('vendor/countries-50m.json'), fetch('vendor/country-metadata.json')]);
+    if (!topologyResponse.ok || !metadataResponse.ok) throw new Error('Unable to load continent map.');
+    return continentRegions(await topologyResponse.json(), await metadataResponse.json(), selectedMap.continent);
+  }
   function applyAppearance(input) { const value = input.dataset.unit ? `${input.value}${input.dataset.unit}` : input.value; if (input.dataset.cssVar) document.documentElement.style.setProperty(input.dataset.cssVar, value); const output = appearanceForm.querySelector(`[data-output-for="${input.id}"]`); if (output) output.textContent = value; updateStrokeScales(); }
   function initialiseAppearance() { let saved = {}; try { saved = JSON.parse(localStorage.getItem(appearanceStorageKey)) || {}; } catch {} appearanceInputs.forEach(input => { if (Object.prototype.hasOwnProperty.call(saved, input.id)) input.value = saved[input.id]; applyAppearance(input); input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => { applyAppearance(input); localStorage.setItem(appearanceStorageKey, JSON.stringify(Object.fromEntries(appearanceInputs.map(item => [item.id, item.value])))); }); }); appearanceResetButton.addEventListener('click', () => { localStorage.removeItem(appearanceStorageKey); appearanceInputs.forEach(input => { input.value = input.defaultValue; applyAppearance(input); }); }); }
   function pickNext() { const remaining = order.filter(place => !learned.has(place.id)); if (!remaining.length) { current = null; targetEl.textContent = selectedMap.finished; hintEl.textContent = 'Every place on this map has been learned. Return to the map library to choose another map.'; say(selectedMap.finished); giveUpButton.hidden = repeatButton.hidden = nextButton.hidden = true; return; } current = remaining[0]; answered = false; targetEl.textContent = current.name; hintEl.textContent = ''; giveUpButton.hidden = false; repeatButton.hidden = false; nextButton.hidden = true; updateClasses(); say(current.name); }
