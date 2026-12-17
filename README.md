@@ -1,10 +1,10 @@
-# World Map Learner
+# Accessible Map Library
 
-A no-build static web app for accessible country-location practice. It uses browser speech synthesis, generated audio feedback, and a high-contrast SVG world map.
+A no-build static web app for accessible place-location practice. It includes world countries and U.S. states, with browser speech synthesis, generated audio feedback, and high-contrast SVG maps.
 
 ## Run locally
 
-Open `dist/index.html` through a static web server (for example, `npx serve dist`). All map geometry is bundled with the app, so it works without runtime data requests.
+Open `dist/index.html` through a static web server (for example, `npx serve dist`). The map geometry is bundled with the app, including the U.S. states topology stored under `dist/vendor/`.
 
 ## Deploy
 

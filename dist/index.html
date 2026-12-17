@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
-    <title>World Map Learner</title>
-    <meta name="description" content="An accessible, audio-guided world country map quiz." />
-    <link rel="stylesheet" href="styles.css?v=20" />
+    <title>Map Library</title>
+    <meta name="description" content="Accessible, audio-guided map learning games." />
+    <link rel="stylesheet" href="styles.css?v=21" />
     <style>
       .navigation-control { margin-bottom:1rem; padding:.8rem; border:1px solid #777; }
       .navigation-control label { display:grid; gap:.4rem; font-size:.88rem; font-weight:700; }
@@ -14,6 +14,16 @@
       .navigation-control input[type="range"] { min-width:0; flex:1; accent-color:var(--accent); }
       .navigation-control select { min-height:2.25rem; padding:.35rem .5rem; border:1px solid #aaa; background:#000; color:var(--ink); font:inherit; }
       .navigation-control output { min-width:3.5rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+      .library-view { display:grid; place-items:center; padding:clamp(1.5rem,5vw,5rem); overflow:auto; }
+      .library-content { width:min(58rem,100%); }
+      .library-content h1 { margin:0; font-size:clamp(2.5rem,7vw,6rem); line-height:1; letter-spacing:-.06em; }
+      .library-content > p { margin:1rem 0 2rem; color:var(--muted); font-size:1.2rem; }
+      .map-library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+      .map-card { display:grid; gap:.35rem; min-height:12rem; padding:1.5rem; border:3px solid var(--line); background:#000; color:var(--ink); text-decoration:none; }
+      .map-card:hover,.map-card:focus-visible { background:var(--ink); color:var(--paper); outline:none; }
+      .map-card strong { font-size:clamp(1.6rem,3vw,2.5rem); line-height:1; }
+      .map-card span { font-weight:700; }
+      @media (max-width:700px) { .map-library { grid-template-columns:1fr; }.map-card { min-height:9rem; } }
       .country-fill { fill:var(--unrevealed-fill); stroke:none; }
       .country-inland-border,.country-coast-border { fill:none; pointer-events:none; }
       .country-inland-border { stroke:var(--unrevealed-inland-colour); stroke-width:var(--unrevealed-inland-rendered-width, var(--unrevealed-inland-width)); }
@@ -28,7 +38,17 @@
     </style>
   </head>
   <body>
-    <main>
+    <main id="library-view" class="library-view" hidden>
+      <section class="library-content" aria-labelledby="library-title">
+        <h1 id="library-title">Map Library</h1>
+        <p>Choose a map to begin.</p>
+        <nav class="map-library" aria-label="Available maps">
+          <a class="map-card" href="?map=world"><strong>World countries</strong><span>176 countries</span></a>
+          <a class="map-card" href="?map=states"><strong>United States states</strong><span>50 states</span></a>
+        </nav>
+      </section>
+    </main>
+    <main id="game-view" hidden>
       <section class="quiz-panel" aria-label="Country quiz">
         <div class="target-copy">
           <output id="target" aria-live="polite">Loading map...</output>
@@ -38,6 +58,7 @@
           <p id="hint" class="hint"></p>
         </div>
         <div class="action-row" aria-label="Quiz controls">
+          <a class="button secondary" href="./">Map library</a>
           <button id="repeat" class="button secondary" type="button">Hear again</button>
           <button id="give-up" class="button danger" type="button">Give up</button>
           <button id="next" class="button primary" type="button" hidden>Next country</button>
@@ -93,14 +114,16 @@
         </div>
       </section>
 
-      <section class="map-shell" aria-label="Interactive world map">
+      <section class="map-shell" aria-label="Interactive map">
         <p id="map-help" class="sr-only">Click or tap a country to answer. Use the mouse wheel over the map to zoom, then click and drag to pan. When zoomed in, move the mouse to an edge of the map, or above its top edge, to pan automatically. If you give up, the map focuses on the flashing correct country; click it to continue.</p>
         <div id="map-loading" class="map-loading" role="status">Drawing the world map...</div>
         <svg id="map" role="application" aria-describedby="map-help" aria-label="World map. Select a country to answer." viewBox="0 0 1000 540" hidden></svg>
       </section>
       <p id="announcer" class="sr-only" aria-live="assertive"></p>
     </main>
-    <script src="map-data.js?v=20"></script>
-    <script src="app.js?v=20"></script>
+    <script src="vendor/d3.min.js?v=21"></script>
+    <script src="vendor/topojson-client.min.js?v=21"></script>
+    <script src="map-data.js?v=21"></script>
+    <script src="library-app.js?v=21"></script>
   </body>
 </html>
