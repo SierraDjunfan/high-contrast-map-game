@@ -44,14 +44,22 @@ function startGame() {
   }
   function continentRegions(topology, metadata, continent) {
     const object = topology.objects.countries, metadataById = new Map(metadata.filter(country => country.ccn3).map(country => [country.ccn3, country]));
-    const selected = object.geometries.filter(geometry => isInContinent(metadataById.get(m49(geometry.id)), continent));
+    const grouped = new Map();
+    object.geometries.forEach(geometry => {
+      const id = m49(geometry.id), country = metadataById.get(id);
+      if (!isInContinent(country, continent)) return;
+      if (!grouped.has(id)) grouped.set(id, { id, country, geometries: [] });
+      grouped.get(id).geometries.push(geometry);
+    });
+    const selected = [...grouped.values()];
     const counts = new Map();
-    selected.forEach(geometry => arcReferences(geometry.arcs).forEach(reference => { const arc = reference < 0 ? ~reference : reference; counts.set(arc, (counts.get(arc) || 0) + 1); }));
-    const allFeatures = topojson.feature(topology, object).features, featureById = new Map(allFeatures.map(feature => [m49(feature.id), feature]));
-    const features = selected.map(geometry => featureById.get(m49(geometry.id))).filter(Boolean);
-    const projection = d3.geoNaturalEarth1().fitExtent([[28,28],[972,512]], { type: 'FeatureCollection', features }), path = d3.geoPath(projection), cachedArcs = new Map();
+    selected.forEach(group => group.geometries.forEach(geometry => arcReferences(geometry.arcs).forEach(reference => { const arc = reference < 0 ? ~reference : reference; counts.set(arc, (counts.get(arc) || 0) + 1); })));
+    const allFeatures = topojson.feature(topology, object).features, featuresById = new Map();
+    allFeatures.forEach(feature => { const id = m49(feature.id); if (!featuresById.has(id)) featuresById.set(id, []); featuresById.get(id).push(feature); });
+    const features = selected.flatMap(group => featuresById.get(group.id) || []);
+    const projection = d3.geoNaturalEarth1().rotate(continent === 'Oceania' ? [-180, 0] : [0, 0]).fitExtent([[28,28],[972,512]], { type: 'FeatureCollection', features }), path = d3.geoPath(projection), cachedArcs = new Map();
     const drawArc = reference => { if (!cachedArcs.has(reference)) cachedArcs.set(reference, path(topojson.feature(topology, { type: 'LineString', arcs: [reference] })) || ''); return cachedArcs.get(reference); };
-    return selected.flatMap(geometry => { const id = m49(geometry.id), feature = featureById.get(id), country = metadataById.get(id); if (!feature || !country) return []; const arcs = arcReferences(geometry.arcs); return [{ id: `continent:${continent}:${id}`, name: country.name.common, path: path(feature), inlandPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) > 1).map(drawArc).join(''), coastPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) === 1).map(drawArc).join('') }]; });
+    return selected.flatMap(group => { const countryFeatures = featuresById.get(group.id), arcs = group.geometries.flatMap(geometry => arcReferences(geometry.arcs)); if (!countryFeatures?.length) return []; const geometry = { type: 'GeometryCollection', geometries: countryFeatures.map(feature => feature.geometry) }; return [{ id: `continent:${continent}:${group.id}`, name: group.country.name.common, path: path({ type: 'Feature', properties: {}, geometry }), inlandPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) > 1).map(drawArc).join(''), coastPath: arcs.filter(reference => counts.get(reference < 0 ? ~reference : reference) === 1).map(drawArc).join('') }]; });
   }
   async function loadRegions() {
     if (mapId === 'world') return Array.isArray(window.MAP_REGIONS) ? window.MAP_REGIONS : [];
